@@ -1,0 +1,42 @@
+{
+  "api": {
+    "provider": "scrapecreators",
+    "key": "YOUR_SCRAPECREATORS_API_KEY",
+    "base_url": "https://api.scrapecreators.com/v1"
+  },
+  "obsidian": {
+    "default_folder": "INBOX",
+    "vault_path": "/Users/yourname/Obsidian",
+    "ssh_host": "100.x.x.x",
+    "ssh_user": "yourname"
+  },
+  "summarizer": {
+    "sections": ["SUMMARY", "IDEAS", "INSIGHTS", "QUOTES", "HABITS", "KEY POINTS", "TAKEAWAYS"],
+    "max_tags": 15,
+    "default_tags": ["video_summary"]
+  },
+  "platforms": {
+    "youtube": {
+      "patterns": [
+        "youtube.com/watch?v=",
+        "youtu.be/",
+        "youtube.com/shorts/"
+      ],
+      "endpoint": "/youtube/video"
+    },
+    "tiktok": {
+      "patterns": [
+        "tiktok.com/@",
+        "vm.tiktok.com/"
+      ],
+      "endpoint": "/tiktok/video"
+    },
+    "instagram": {
+      "patterns": [
+        "instagram.com/reel/",
+        "instagram.com/p/"
+      ],
+      "endpoint": "/instagram/reel"
+    }
+  }
+}
