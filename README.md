@@ -5,6 +5,9 @@ Multi-platform video summarization skill for OpenClaw — fetches transcripts fr
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.9+-blue.svg)
 ![Platforms](https://img.shields.io/badge/platforms-YouTube%20%7C%20TikTok%20%7C%20Instagram-green.svg)
+![Deployment](https://img.shields.io/badge/deployment-VPS%20%7C%20Docker-blue.svg)
+
+> **Note**: This skill is designed for OpenClaw instances running on a **VPS or server**. It runs server-side as part of the OpenClaw agent skill system.
 
 ## Features
 
@@ -14,6 +17,7 @@ Multi-platform video summarization skill for OpenClaw — fetches transcripts fr
 - **Obsidian Integration**: Writes formatted markdown notes directly to your vault via SSH
 - **Rich Metadata**: YAML frontmatter with video info, tags, UUID, and thumbnail
 - **Configurable**: Customizable output folders, tags, and summarization sections
+- **VPS Ready**: Runs on your OpenClaw server instance
 
 ## Supported Platforms
 
@@ -25,10 +29,32 @@ Multi-platform video summarization skill for OpenClaw — fetches transcripts fr
 
 ## Prerequisites
 
-- [OpenClaw](https://github.com/openclaw/openclaw) installed (`npm install -g openclaw`)
-- Python 3.9 or higher
+- [OpenClaw](https://github.com/openclaw/openclaw) installed on a **VPS or server** (`npm install -g openclaw`)
+- Python 3.9 or higher (installed on the VPS)
 - ScrapeCreators API key ([get one here](https://scrapecreators.com)) — 100 free calls included
-- (Optional) Obsidian vault with SSH access for automatic note saving
+- (Optional) Obsidian vault hosted on a separate machine (Mac/PC) with SSH access from the VPS
+
+## Deployment Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                    VPS (OpenClaw)                       │
+│  ┌─────────────────────────────────────────────────┐   │
+│  │  OpenClaw Agent                                  │   │
+│  │  └── video-summary skill                         │   │
+│  │       ├── app.py (main CLI)                     │   │
+│  │       ├── summarizer.py (AI logic)              │   │
+│  │       └── config.json (API key)                 │   │
+│  └─────────────────────────────────────────────────┘   │
+│                         │                               │
+│                         │ SSH                           │
+│                         ▼                               │
+│  ┌─────────────────────────────────────────────────┐   │
+│  │  Obsidian Vault (Mac/PC via Tailscale)           │   │
+│  │  └── INBOX/video-summary.md                     │   │
+│  └─────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────┘
+```
 
 ## Installation
 
